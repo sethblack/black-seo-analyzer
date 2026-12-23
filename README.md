@@ -8,15 +8,19 @@ When run without a license you're limited in the number of pages you can crawl, 
 
 ## MCP server: technical SEO audits inside your AI assistant
 
-Black SEO Analyzer is also a [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server, published in the official MCP registry as `io.github.sethblack/bseoa`. It gives Claude, ChatGPT, Cursor, VS Code, Codex and other MCP hosts a technical SEO crawler they can call as tools: check one page, crawl a whole site, rank the issues, and compare two crawls. Crawl results are stored, so they are still there in the next chat.
+Black SEO Analyzer is the local desktop and command-line technical SEO crawler, with a [Model Context Protocol](https://modelcontextprotocol.io/) (MCP) server that runs on your own computer. AI assistants can check one page, crawl a whole site, rank issues, and compare crawls. Crawl results are stored locally.
 
-### Hosted connector (nothing to install)
+### Hosted connector: Drosera SEO (nothing to install)
+
+For managed technical SEO audits inside your AI assistant, use [Drosera SEO](https://www.droseraseo.com/en/mcp), the separate hosted MCP service.
 
 ```
-https://mcp.blackseoanalyzer.com/mcp
+https://mcp.droseraseo.com/mcp
 ```
 
-Streamable HTTP with OAuth sign-in. Add the URL as a connector in Claude or ChatGPT, or in any other assistant that takes a remote MCP URL with sign-in. Crawls run on our servers and the results are kept for your account. The first 14 days are free, with no card; plans are on the [pricing page](https://www.blackseoanalyzer.com/pricing). JavaScript rendering is not available on the hosted connector; the desktop app and the CLI have it.
+Drosera uses Streamable HTTP with OAuth sign-in. New hosted users can connect through the [Drosera MCP documentation](https://www.droseraseo.com/en/mcp) and start a 7-day trial without a credit card. Crawls run on managed servers; the desktop app and CLI remain separate, local products.
+
+Existing connections using the legacy `https://mcp.blackseoanalyzer.com/mcp` endpoint or the `io.github.sethblack/bseoa` registry entry can continue using that endpoint. New hosted installations should use Drosera.
 
 ### Local server (stdio)
 
@@ -61,7 +65,7 @@ Setup for every host, with prompts to try, is on the [connector page](https://ww
 | `compare_crawls` | Compare two crawls and report new, fixed and persisting issues. |
 | `serp_preview` | Show how each URL's title and description will look in a search result, including truncation. |
 | `search_docs` | Search bseoa's own documentation: tools, flags, limits, licenses and issue keys. |
-| `account_status` | Hosted connector only. Report your plan, the pages used and left, and how long results are kept. |
+| `account_status` | Drosera hosted connector only. Report your plan, the pages used and left, and how long results are kept. |
 
 No tool returns page HTML. Issues use a stable schema (`bseoa.issue/v1`) with a key, a category, a severity, the affected URL, a message and a fix hint.
 
